@@ -10,7 +10,13 @@ PROMPT_NOMBRE = "Ingresa tu nombre: "
 PROMPT_EDAD = "Ingresa tu edad (en años): "
 PROMPT_ESTATURA = "Ingresa tu estatura (en metros, por ejemplo 1.68): "
 
-def es_identificador_valido(nombre: str) -> bool:
+def calcular_edad(anio_nacimiento: int, anio_actual: int) -> int:
+    """Calcula la edad aproximada a partir del año de nacimiento y el año actual."""
+    return anio_actual - anio_nacimiento
+
+
+
+def is_valid_identificator(nombre: str) -> bool:
     """
     Verifica que 'nombre' sea un identificador válido en Python
     y que NO sea palabra reservada.
@@ -74,8 +80,8 @@ def main() -> None:
         "Propón un nombre de variable (identificador) para guardar tu edad: "
     ).strip()
 
-    if es_identificador_valido(identificador_propuesto):
-        print(f"✅ '{identificador_propuesto}' es un identificador válido y no es palabra reservada.")
+    if is_valid_identificator(identificador_propuesto):
+        print(f"✅ '{identificador_propuesto}' es un identification válido y no es palabra reservada.")
     else:
         if keyword.iskeyword(identificador_propuesto):
             print(f"❌ '{identificador_propuesto}' NO es válido porque es una palabra reservada.")
